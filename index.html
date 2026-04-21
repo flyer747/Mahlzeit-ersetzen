@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAC0ALQDASIAAhEBAxEB/8QAHQABAQACAgMBAAAAAAAAAAAAAAgGBwUJAQIDBP/EAFUQAAECBAIFAw4JCAgFBQAAAAECAwAEBQYHEQgSITFBE1FhFBcYIjJVVnGBkpSVs9MVN0JSU2J1kdEjMzhDY3SCoQkWNHKTorHCJMHD0uIlVHODsv/EABwBAQABBQEBAAAAAAAAAAAAAAAFAgMEBgcBCP/EAEARAAECBAIECAsIAgMAAAAAAAEAAgMEBREGMRIhQVEVUmFxgZKh0QcTFhdCVHKRwdLhFCIyMzQ1sbJT8CNV8f/aAAwDAQACEQMRAD8AsuEIQRIQhBEhCEESEI4a77qtu0KSuq3PWpKkyaf1ky6E6x5kjeo9ABMEXMxhuN1BuK58KLhoNp1DqCtTkrqSz3KFHygVI1h3OukKRnw1o0TiFpo2fTFrlrMoM9cDo2CZmVdSseMAgrV4ilMaRufS7xfq7yxS5mlUJpWxKJOSS4ofxO6+3xZQRY7XdHTGujUmfq9StZTUnIsOTMy78JyytVtCSpSsg4ScgCdgzjCMOLIu/EOuO0S0KeupT7Msqaca6oQ1qtpUlJVmtQG9aRlnntjLqlfmP12yMww/WL1qEnNtqaeal2XQ06hQIUkpbSEkEEgjdlHA21SMWbRqCqpb1GvGizamy0qYlZOYZUUEglJISMxmAcugRjum5dpsXi/OFUGOOxUloj4IYwWRizL1+4mDRKK0w6mcZM+271YFIKUI1W1K3LKV5nLLV2RZsdZslpA49Wu8G5u6aoMthaqckhwnyuI1v5xsqy9Ni6ZRTbN22pTKo0NinpFxUs7lz5K10k9A1YvtcHC4N1SRZXRCNQ4Y6RuFl+OsycpXPgmpu5BMlVEhhZVzJXmUKPQFZ9Ebej1EhCEESEIQRIQhBEhCEESEIQRIQhBEjw4tDbanHFJQhIJUpRyAA3kmPnOTMvJyj05NvtS8sw2px511YShtCRmpSidgAAJJMdf+lPpG1HEObfs6ynJiVtcOck46gFL1UOeW0b0tcyN6t6uCUkW19IHS4ptBfmbew0RL1aoIzQ7V3O2lWVcQ0n9aR87uf7wiarfszFrHGsOV2Zdnak2V6rlWqj5RLt7dqUE78vmNg5cwjcWAujIzKS0rdGKUqtcw7k5JW9mQcuC5rLaB+yG3go70xnWL+PFn4eJVRZBpqsViWTySKdIlLctJgDYlakjVRl8xAJ58o1KtYkfAjfYadD8bMHZsbyuPwuOU5A5kCVBb4yKbN7TzLHrB0WbOpaW37onZy4psDNbLRMvLA+IduoeMjxRmztdwUw1CpdE1aVEebHbNSjSHZjy6gUvPxmJOuXErFnFqqfBMo9UHmnT2lKo7SkNAfWCdqh0rJjJ7R0WL8qbaHq9PUy321AHk3Fl94eNKNg8qhGoz1HeRp4gqGjf0Gn+B3M6VmQ44ylod+UrddS0osMJUlMvN1+fA4syWqD560/6RkuFGMtp4kz03T6A5UpaelWuWVLzqAhS28wCtJSpQORIzGw7RGs6bolWq22PhK76zML4mXl22h5NbWjZGEuDtoYaTk3P0NVQm5+aa5BUzOuJUpDeYJSkJSAMyBmdp2CNZqcLC0OVeJNz3RNhOXTcDV0LLg/ay8aYFlsKZSiaaLU223MtqGRQ8gLSfIrONf3dgrhjcza+rLVlZJ9W3qim/8M4Dz5J7U+VJjYMI1aVnZiUdpS8QsPISP4We+DDeLOF1IOJeizXaW25PWPUvh2XSMzJzADU0B9U9w5/lPQY4LCHSCxJwlqYotVM1VqTLrDb9IqalBxgDg0tXbNHoyKfq8YtuMExcwutrESmqTUpNKKkhP5GcaAS6noz4+I7D0b46LQfCJHhOEKojSbxhqI5xkew86jo1JY/8s2PZ9Fs7B3Faz8U6CKlbU+DMNpHVcg8QmYlVHgtPEcyhmDz55gZ1HVlXaHfeBt9SlYps89LOsuHqOosJIbeA7ptaTszy2KbVmD0jbF26NGOVIxeoK2nW2qdc0igGfkArtVp3cs1ntLZOwjekkA55pKuvS0zCmYQiwXaTTkQoKLCfBeWPFiFuCEIRfVtIQhBEhCEESEIQRIQjT2lriirDDCt+YpzwRXqsoyVMyPbNqKe3ey+onaPrFGewwRTzpzY4OVqrP4ZWrOkUqSXq1mYaV/aX0n8yCPkII286tnyduXaIuBctaNElMTb1kQ7XZhIco9PeT/ZEkZpdWD+sI2jPuBt7o9rq3QhwjTft8OXhcEvy9AoTwVqOjWTNzexSUHPelIIWrnzQCCFGM/048aXZaZew7tqbKX3GtWqTDatrTShnyIPBSxtUfm6o4mIqqzMdjBAlfzYmobmja48je0kDar0FrSdJ+Q/2yxfSX0ipmenJ21rEnyGyVN1CstK7Z07i2wR3KBu1xtPDIbTjWBejrU7sZYuK81zNJojmTjEskZTU4nn2/m0H5xGZ4DLIxz+ijgmxPsS2IF4SYdlSrXpNPeTml7I/n3Ad6M+5Se6yzOzLOrlKKlFSiSTvJjltaxDCojXU6kn7/pxDrcXbde07zsyGvKWl5R0yfGxstgXE2nbdAtOkppVtUmVpcmBtQyntnDzrUe2WelRMcrCEc2iRHxXF7ySTmTrJUy1oaLAJCEIoXqQhCCJCEIIsWxGtSmXPQZqUqMkmaYdRlMNcVAblpPBad4IiJ7lpV04IYmyVVolQdbWyvqimT6Rkl9vcpCxuOw6q07iDzER2BA5HONU412FJXVQZqiPJQ1y4L9PfI/s74/2ncfqnoEbvg7Er6ZH8TEN4bsxu5Rzdo5gqZmTbPQiz02/hO/k7lujA3Eqk4p4fydzU3VZmPzM/Ka2apWYAGsjpG0FJ4pI3HMDOo61tFbEWewhxjNLralS1JqL4p1YZcOQYWFFKHjw/JqJzPzVL6I7KY721wcLjJaYQQbFIQhHq8SEIQRIQhBEjrg0zbxnMQMe5ihUxS5qVozgpMgw3t139YB0gfOLhKOkITHYHiDX2rVsWu3K8U6tMp700AflFCCQnykAeWOvjQptp28dIeQqU/rTDdJS7V5la9pU4k5Nknn5VaFfwmCK4cNrTksLMIqRa0olBeYaSJl1P66YX2zq+nbrZZ7gEjhEf0bRzvGrYwTU9eamXbfM+uamZ4TKVLnkFRUEpSDrAq2A5gaoJ5hna17v604xLA7EIKyOknL/lGPRxnFGLZyUqseFKkABoZfaNpI3G5ttyGrUp6UkGRILXP514bQ202hplptpptIQ222nVShIGQSANwA2AR5hCOZKYAskIQgiQhCCJCEIIkIQgiRx9xSvVVKcyGbjP5RHk3j7o5CPIyzyIzB2EdEVMeWODhsVcN5huDhsUT6Wlqok63I3fKN5NVEchNkbuXQO1V41I/wDwYsXRAvty/MD6TMzj/LVOlk02dUTmpSmwNRR4kqbKCTxOtGpMdrd+GMOripQRrPyzaplgZbdZo64y8aQoeWMP/o4LmMnflw2m66Q1UpFM2yknZyjKsiB0lLhP8HRH0JgyoGbpwY462G3RmO7oUHiGVEGa025PF+/v6VdUIQjbVBJCEIIkIRpPS0xkq+EFtUiZodHlZ+dqkw40l2bCiwyEJBOYSQSo6wyGY3K3wRNN+rGlaONfbScnJ92XlEn+88lSv8qFRqP+jTozYl7yuBYzcK5aTbOW4ALWv780fdGk8ZNIu9sU7RRbNfp1DlZNM0ia15Jl1CypIUACVOKGXbHhwEfjwXx8vPCe35yi2zI0N5icmjNOrnZdxa9bUSnIFLidmSRsy3kwRdglyucpXJk/NIT9wEcdEZTOljiXMTDj66ba+s4rWOUk7l7WPn2VmJPe62PQnPexxGpYFrM1ORY4DbOc4/i3knctghVKAxjW7gFaMIi7srMSe91sehOe9h2VmJPe62PQnPexh+bys7m9b6K5wrAVowiLuysxJ73Wx6E572HZWYk97rY9Cc97DzeVnc3rfROFYCtGERd2VmJPe62PQnPew7KzEnvdbHoTnvYebys7m9b6JwrAVowiLuysxJ73Wx6E572HZWYk97rY9Cc97DzeVnc3rfROFYCtGERd2VmJPe62PQnPew7KzEnvdbHoTnvYebys7m9b6JwrAVowiLuysxJ73Wx6E572HZWYk97rY9Cc97DzeVnc3rfROFYCqK55dC6y8y4M25hsBQ5woZGJH0WZs2xpSW9LlZ1RUX6evP5Wuhxof5iDH3n9JfECdmUzDshboWEhPayjgGz/AOyNa0i7qlS8Q5a+JZqVFSl6mKkhsoPI8qHOU1cgc9XPZlnu4x0PB9DnqTpiZtZwGRvrF+9WavUIE5ChBmbf9+C7d4RB9vaaGIztckmZ61rfnpZx5KFy8my8h9wEgaqCXFDWPDtTti70nNIORGYzyO8Ru6gV5hCEESMSxdsKjYlWHP2pW0ZNTCddh8JzXLPJ7h1PSDw2ZgkHYTGWwgi6raQicwYxnMjeds0+rppkwWKjT5yXS81MsK+W3rjLMpIWhXPlnszEXvLYY4O3TacjcVs2NakzKzbCZiWcapjQDqFDPIgDYobsjtBBB4xjGmbgt1x7SFyW/Ka91Udo8mhCe2nZcZlTPOVAkqR0lSflZiM7ExixYw7o67ctu4JumyTb6nDKuybTvJLPdAcoglO0bUjIZ5nLMmMWdlGTku+A8kBwtcGxHKDvCrhvLHBw2K1etlht4AWz6ub/AAh1ssNvAC2fVzf4RHb2kLjO88t1d0ua6zmrKnS4zPiDcenZA4y+FLvq+X93HJn4Er4cdGaBHtv7lMioy3E/hWP1ssNvAC2fVzf4Q62WG3gBbPq5v8IjjsgcZfCl31fL+7h2QOMvhS76vl/dx55C4g9ZHXf8q94QleJ2BWP1ssNvAC2fVzf4Q62WG3gBbPq5v8IjjsgcZfCl31fL+7h2QOMvhS76vl/dw8hcQesjrv8AlThCV4nYFY/Wyw28ALZ9XN/hDrZYbeAFs+rm/wAIjjsgcZfCl31fL+7h2QOMvhS76vl/dw8hcQesjrv+VOEJXidgVj9bLDbwAtn1c3+EOtlht4AWz6ub/CI47IHGXwpd9Xy/u4dkDjL4Uu+r5f3cPIXEHrI67/lThCV4nYFY/Wyw28ALZ9XN/hDrZYbeAFs+rm/wiOOyBxl8KXfV8v7uHZA4y+FLvq+X93DyFxB6yOu/5U4QleJ2BWP1ssNvAC2fVzf4Q62WG3gBbPq5v8IjjsgcZfCl31fL+7h2QOMvhS76vl/dw8hcQesjrv8AlThCV4nYFYM9h5hjJSq5l6wLZ1U7h8HN5qPADZE46SU/Zls040Ch2tQJet1JOu84xItgybBOzV2dqpW4cQnM8RGCTuOmLk5qdU3K64EZ6o6hYAH3IjlcAcNLgxwxVXM11ybcpbbomq3PqBBUng0k5ZBa8tUAdykEgdrlGwYfwjPycwIs9G0gNdg5xudl7gatvLzJGqcv9nLILPvHMkDUORbc0DMF+rJlvFW5ZT/h2FlNCYcTsccGYVMkcyTmlH1s1bNVJNrx+emyUpTadLU6nyzUrJyrSWWGWk6qG0JACUgcAAAI/RHRFBJCEIItMq0ocDkqKTem0Eg/+mzXu4dlHgb4aH1bNe6jr9w0tEX3idJWoah8HifedT1RyXKamqha+5zGeerlv4xua69FdNCtWr1z+vImPg6Rem+S+DCnlOTQVaufKHLPLLPKIWoYhp1OmGy8zE0XusQLOOZsNYBGYV+HLRYrS5guArAw5xow2xCrzlDtG4fhGoNS6plbXUb7WTaVJSVZrQBvUnZnntjMLiq9Dt+lvVav1CRpsi0M3JiacS2gdGZ49G8x1dYF4nz+E9yVK4qVTZeen5mmOSMv1QshtlS3G18ooDavLk8tXMb9+yORbl8XsfblXNvu1CtqQvJT76+TkpMHbkNyEDb3KRmeYxKTExCloZixnBrRmSbBWWtLjYBVViBpi4dUVxyWtajz1zPoJAdCRKy5PQpYKz5nljVFQ01r3W+TT7OtiXaz2JfDzqvvC0j+Uc3Yuinbsk2h+863NVaY3mWkPyDA6CsgrV5AmNp0/CDC2Rl0sM2HRVpAy1n2i8o+NSyTGjTvhGpcB2jCDonKBYdpB7FIQ6XGcLnUta2LprJXONsXtZTDcuogKmqU4SUc55JzeP4/visbIui2L1oDNdtepSlTkHhsca3oPzVpO1ChxSoAxMWJ2jbZNxyLj1rsotmrAZtlsqXKufVWgklP95O7mMTdO0bFzBCvqnmDVqC5nqiek1lUrMAHYCoZoWNvcqHkibouK6dVxownaL+K7UejYejpsrEeTiwPxDUu0nkmvo0eaIck19GjzREBWzpnYl09gM1mk0Gs5D88plbDh8eorV+5IjI06cNc1RrYf04niRUFj/ZGyLFVtck19GjzRDkmvo0eaIiZOnFWtYa2HtPI4gVJY/2Rllo6bVrTj7bN0WhU6SlWxT0pMJmkJ6SCEHLxZmCKreSa+jR5ohyTX0aPNEcBYN8WnflH+FrSrkpVZUEBzklZLaJGYStByUg9CgIyKCL05Jr6NHmiHJNfRo80R7wgi9OSa+jR5ohyTX0aPNEe8IIvTkmvo0eaI9kpSkZJAA6BBa0toUtaglKRmpROQA5zE7Yx6WVi2c6/S7YQbrq7ZKFGXc1JRpXS7t1/EgEfWEEVFQjrNvnSbxgumZWUXKuhyxVmiWpKOQCf49rh8qo/PYekNi5ZlbZmn7nqVYlkqBekau6p9DqOIzXmpHQUkeUbIIuzqEYhhFiDQ8TLGk7qoaylp7NuYl1qBXLPJA12ldIzBB4gg8YQRddui9+kZb37xM+wdizsWfipu/7Em/ZKiMdF79Iy3v3iZ9g7FnYs/FTd/wBiTfslRxrHn7/Leyz+7lO039O/n+Ci/Rcsig35icaXcbbz0jKyLk6WG16geUhSAEKI2hPbknLI7N8XfTZGRplPZp1MkpeRkmE6rMvLthDaB0JGyI10GvjhnfsOY9o1FoxgeEWYiuqviS46IaCBsBN7m29XaUxvitK2tIQhGgKUSCwFtLacSlbaxktCwFJUOYg7DCEEIusLrmE2GVadW7ULHo5dWc1OMNmXUTz/AJMpjgzo+4QEk/1RIz4CoTH/AHxtCESUOs1GE3RZMPA5HO71ZMtBObR7lq5Wj5hAQR/VNYz4iozH/fGL3dotWHUpZZt2eqdBmsjqa7nVLJP1kqyV9yvJG+YRkwcS1eC8PbMvvyuJHuNwqHSUBwsWhQFVKXiTo/4gS08xMuU+bBKpWdllFctOtgjWTt2LTuzQoZjZsGwxf+jti1S8XLHTV5ZtEpVZQpZqkiFZ8g6RsUnPaUKyJSegjekxjWJlmUy/bJqFu1ZCQ242XGJgjbKvJB1HQeGR2HnSSIlfQRrFUo+kPKUiUK3ZWpy0zLTqW1Zo1UIU4lfNsUgAH6x547ThDEprcs7xotEZa9sjfIj3G471r87K/Z32B1FdjEIRj91XtZ9qyzkxcdzUmlobGahMTSErPQE56xPQATG3rCWQRr3GLGKx8LKcXrjqYXPrQVS9NlslzL3N2ufap+srIeM7ImzHfTCfmQ/Q8K2VS7RzQutTTXbqH7FtXc/3ljP6o3xPthYe39i3X356VRMzYdd1p6sVBxRbSo7ypw5lavqjM9EWJmagykIxY7g1ozJ1KprS42aNaybHLSIvrFJ56mIdVRbecVqopcms5up4B5ewuHoyCfq57Y5TCLRquO5m2qrd7rtuUpYCkMlvOcfSeIQdjY6V7fqmKBwgwRs/DxLU6loVmvJAJqM02PySv2Le0I8ZzV0jdG0NqlcSSfKY5NX/AAiPfeDTBYccjX0A5c518gUzLUv0ovuWHWJhjYdksoFAtyURMJGRnJlIfmFdOuobPEkARrzTSl7ScwxExWVyzdwoeR8DEZcu52wDqect6uZOewEJ47I5PHbHWh4etvUek8jV7oyy6nzzZkzzvEb1fsxt5yOOjsJMJMQtIW63bruOozLFHU7lNVaYTtcAP5qXRuOW0bMkJ8famzhPD1Sn5tlUmojmtBuCSdJ3v9E7TtGobx7OzMGGwwYYHcuMwNtvE+sWlNTNlN1FVOTPLQ4ZfPV5UNtk7uOqUwjsUsG0qFY1qSVs25JiUp0mjVQnPNS1Hapaz8pROZJ/5bIR2ZQa629F79Iy3v3iZ9g7FnYs/FTd/wBiTfslRGOi9+kZb37xM+wdizsWfipu/wCxJv2So41jz9/lvZZ/dynab+nfz/BSpoNfHDO/Ycx7RqLRiLtBr44Z37DmPaNRaMRXhD/eT7Lfir9K/I6UhCEaMpJfOafYlJV6bmn25eWYbU6864rVQ2hIzUongAATEoYn6U1WeqD0jh9JMSci2opTUJxkOPPZfKSg9qgHgCCefLdG39LKanpXAaudQB3N52XZmFNjuWS4CrPmBISD4+mNV6EVjUeoSdXvKr0tucmJeZRK09Uy0FttnVKnFpB2FW1Az4cN8b3h2Rp0tTItXnmeM0XaLW7L6s/ftvYAmxUXORYr4wgQzblWshjDjjOAPNXLXloVtBZlUhPk1UZR5662OvhFcvo//hF7pdcSAErUkDcAcgI88s99KvzjF7y2kRlTofZ8io4Nif5CoH662OvhFcvo/wD4R6O4r45ZDXuS5U835Ej/AGxffLPfSr84w5Z76VfnGPRjaS/66H2fInBsT/IV1z3HdWKdySypet1e6J+WUMlNOKd5NQ6UjYfujg6PL3ZTJzqmjsVuSmtUp5SVQ62vVO8ZpyOUdmnLPfSr84w5Z76VfnGM2D4SfEN0IUm1o3B1h2NVBpJdm9dci5bFWq5NrYvSe1tyVImXM/8AWOVoWBuK9bdSpqz5+WQs7Xp4pl0jpPKEH+UdgxeeIyLrhH94x6Ek74txvCbOuH/FBaDyknuVTaQz0nKa8LNFqQp0w3UsQKi1U3EZKTTJJSgzn+0c2FQ6EgeMxRshKSlPkGJCnyrEnJy6dRmXYbCG208yUjYI+0cPeVz0Gz6C9XLjqLUhJN7AVbVuq4IbTvWo8w8ZyG2NMqFWqFbjjx7i8nJoy6AP/VnwoEGWbcauVcs642yy4+8620y0grcccUEoQkbSpROwAc5iWMetJFTomLbw3mFto2tzNaGxS+BTLjekcOUO0/Jy2E4NirixeeM1fYtO2KdOMUuYeCJSlSuanptXBTxHdHjl3Kcs+GtFN6M2jDSrE6mui90S1WuYAOMS+QXLyB4ZZ7FuD524Hud2semYXwEyXtM1EXfsZmB7W88mQ5dkROVIxPuQ9Q3rV2jTosz1wuS144ntPy1McPLMUlZKX5vPaFPHehB+b3SuOqN9vU6Sk6bIMSFPlWJSUl0BtlhlsIQ2kDIJSkbABzCPvCOnqJSEIQRdX2i9+kZb37xM+wdizsWfipu/7Em/ZKiMdF79Iy3v3iZ9g7FnYs/FTd/2JN+yVHGsefv8t7LP7uU7Tf07+f4KVNBr44Z37DmPaNRaMRdoNfHDO/Ycx7RqLRiK8If7yfZb8VfpX5HSkIQjRlJLwtCHG1NuIQ42tJStC0hSVA7wQdhHRHrLssSzCJeWYZl2UDJDTTYQhPiSNgj3hC5tZLC90hCEESEI8gE7oIvEI9loU2jXcHJoHyl9qPvMY9Wb3sqjZirXfQZMj5Lk+2VeaCT/ACi5CgxIxtDaXHkF/wCFS6I1uZXPwjWFUx/wjp7hbVdZmlD/ANrJPOD79UCNZYoaU8iKa7I4eSE0ZxwaoqU+2lKWeltrM6yuYq2DmMTklharTjwxkBwvtcC0c9z8LlY0SegMF9K62xjPi7bWGdPKJxYn666jWlqW0vJZz3LdP6tH8zwHESlS6fifpH4ihKM5paNi3SC3I0xknyhI2bhmpWXExzeAmBN4Y1Vpy5K9OTklQXHiubqsxmt6cVn2yWdbujwKz2qekjVjsEsGzrcsW2pe3rXpjUhIMDPVSM1OK4rWrepR4k+LcAI7ThzCkrRWaX4opzcf4buHadu5a/NTj5g68tyxDAXBW1MJKLyVNbE/Wn0ATtVebAdd50oG3k28/kg7chmSRnGzoQjaliJCEIIkIQgi6vtF79Iy3v3iZ9g7FnYs/FTd/wBiTfslRD2BFwUe1sbaRXq9N9R02VffLz3JqXq6zTiR2qQSdpA2CKbxBxzwpq2H9x0qRulTs3OUuZYYb6hfTruKbUEjMoyGZI2mOTY1p03MVuBFgwnOaA25DSQPvk5gKZp8VjIDg4gH6KbdG+/6NhvfszXq5LT0xLO052VSmUSlSwtS0EE6xAyySePNFCdlZh33mub/AAWfeRovRRwyoOK2JE5bdwzdRlpRmluziFyS0JWVpcaSASpKhlks8OAiouwswv7+XZ6Ux7mNyquEadVZj7RMA6VgNRtksGDOxYLdFuSxHsrMO+81zf4LPvIdlZh33mub/BZ95GXdhZhf38uz0pj3MOwswv7+XZ6Ux7mI7zeUbiu6xV3hOPvWI9lZh33mub/BZ95Hheldh6Bmmh3Mo83JMj/qRl/YWYX9/Ls9KY9zHu1oW4WJVmus3Ysc3VbA/wCjDzeUXiu6xThOPvWCP6WdkpSeRte4XDwC1soH8iY4Cq6XSQSmk2InoXN1An/KhA/1jc8voc4QtEFa7jfy4Ln0jPzUCOXkdFDBOWUlTluTk1qkHJ6pP5Hx6qhF6FgKhsNzCJ53O+BCpNRmD6SlGr6VGI80VCQlKDTUHdycoXFDyuKI/lGKzOMWMtyOqlmLqrbql/qae2Gzt5g0kGOwug4LYT0QpVT8PrfC09yt+US+ofxOaxjN5CQkaeyGZCSlpRofIYaShP3ARMS+HaVL/ly7OqCfeblY7pmK7NxXV/LYaY53lk45a941BK9zk+l1KVfxPECMuoWiLjJUdQzdPpFISrLPqyoJUR5GteOxqETDGNYLNFgrRJOaiKi6D9ccCTWr+p0qflJlJFb/ANxUpH+kbUw90QsM7cm2p2uO1C6JhsghucUG5bMceTRtPiUojoiiYRUvF85WXYlJZqVlWG2GGkBDbTaAlCEgZAADYABwj6QhBEhCEESEIQRIQhBF09zkk11W9mtZ/KK25jn8UfLqJr5y/vEIQRUf/R6S6Gsb6ipJUT8APjb/APMxF9QhBEhCEESEIQRIQhBEhCEESEIQRIQhBEhCEESEIQRIQhBEhCEEX//Z">
+  <link rel="shortcut icon" type="image/jpeg" href="data:image/jpeg;base64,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">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahlzeit ersetzen</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f0f4f8;color:#1a1a2e;font-size:14px}
+.app{max-width:900px;margin:0 auto;padding:16px}
+h1{font-size:20px;font-weight:700;color:#1A3C5E;margin-bottom:2px}
+.sub{font-size:11px;color:#888;margin-bottom:18px}
+
+.card{background:#fff;border-radius:10px;border:0.5px solid #ddd;padding:16px;margin-bottom:14px}
+.card h2{font-size:11px;font-weight:700;color:#1A3C5E;margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px}
+
+/* Step selectors */
+.step-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:0}
+.sel-btn{padding:9px 16px;border:1.5px solid #d0dce8;border-radius:8px;background:#fff;cursor:pointer;font-size:12px;font-weight:700;color:#1A3C5E;transition:all .15s;user-select:none}
+.sel-btn:hover{border-color:#2E6DA4;background:#f0f7ff}
+.sel-btn.act{background:#2E6DA4;color:#fff;border-color:#2E6DA4}
+.sel-btn.tr{border-color:#E65100}
+.sel-btn.tr.act{background:#E65100;border-color:#E65100}
+.sel-btn.pasta{border-color:#7B1FA2}
+.sel-btn.pasta.act{background:#7B1FA2;border-color:#7B1FA2}
+
+.step-label{font-size:12px;font-weight:700;color:#1A3C5E;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.step-num{background:#1A3C5E;color:#fff;width:22px;height:22px;border-radius:50%;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-section{margin-bottom:16px}
+.step-section:last-child{margin-bottom:0}
+
+.divider{height:1px;background:#eee;margin:14px 0}
+
+/* Current meal display */
+.current-meal{background:#f8f9fa;border-radius:8px;border:0.5px solid #e0e0e0;padding:13px 15px;margin-bottom:14px}
+.cm-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#aaa;margin-bottom:6px}
+.cm-title{font-size:14px;font-weight:700;color:#1A3C5E;margin-bottom:3px}
+.cm-meta{font-size:11px;color:#888}
+
+/* Alternative cards */
+.alt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:13px;margin-bottom:16px}
+.alt-card{background:#fff;border-radius:10px;border:1.5px solid #ddd;overflow:hidden;cursor:pointer;transition:all .15s}
+.alt-card:hover{border-color:#2E6DA4;transform:translateY(-1px)}
+.alt-card.chosen{border:2px solid #2E6DA4}
+.alt-hdr{padding:10px 14px;color:#fff;font-size:12px;font-weight:700}
+.alt-body{padding:12px 14px}
+.alt-meta{font-size:10px;color:#888;margin-bottom:8px}
+.alt-zut{margin-bottom:10px}
+.alt-zut-title{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#aaa;margin-bottom:4px}
+.zi{font-size:11px;color:#333;display:flex;gap:5px;padding:2px 0;border-bottom:.5px solid #f5f5f5}
+.zi:last-child{border:none}
+.dot{color:#2E6DA4;flex-shrink:0}
+.alt-steps-title{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#aaa;margin:8px 0 4px}
+.step-row2{display:flex;gap:7px;align-items:flex-start;margin-bottom:5px}
+.sn{background:#1A3C5E;color:#fff;width:17px;height:17px;border-radius:50%;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.st{font-size:11px;color:#333;line-height:1.4}
+.macros{display:flex;gap:7px;margin-top:10px;padding-top:8px;border-top:.5px solid #eee}
+.mac{flex:1;text-align:center;background:#f8f9fa;border-radius:6px;padding:5px 3px}
+.mv{font-size:13px;font-weight:700;color:#1A3C5E}
+.ml{font-size:9px;color:#aaa;margin-top:1px}
+.chosen-badge{display:inline-block;background:#e3f2fd;color:#1565C0;font-size:9px;font-weight:700;padding:2px 8px;border-radius:8px;margin-left:6px}
+
+/* Shopping list */
+.shop-block{background:#fff;border-radius:10px;border:0.5px solid #ddd;overflow:hidden;margin-bottom:14px}
+.shop-title{padding:10px 15px;font-size:13px;font-weight:700;color:#fff}
+.catblock{border-top:0.5px solid #eee}
+.cathdr{padding:6px 14px;font-size:11px;font-weight:700;color:#fff}
+.ctbl{width:100%;border-collapse:collapse}
+.ctbl td{padding:7px 14px;border-bottom:.5px solid #f5f5f5;font-size:12px;vertical-align:middle}
+.ctbl tr:last-child td{border-bottom:none}
+.qty{font-weight:700;color:#1A3C5E;white-space:nowrap;width:80px}
+.chkcol{width:28px;text-align:center}
+input[type=checkbox]{width:15px;height:15px;cursor:pointer;accent-color:#2E6DA4}
+.pname{font-weight:600}
+.no-extra{padding:12px 15px;font-size:12px;color:#888;font-style:italic}
+
+.empty{text-align:center;padding:30px;color:#ccc;font-size:13px}
+.hint{font-size:11px;color:#888;padding:10px 0 0;font-style:italic}
+
+/* Week selector */
+.week-tabs{display:flex;gap:8px;margin-bottom:14px}
+.wtab{padding:8px 20px;border:1.5px solid #d0dce8;border-radius:20px;background:#fff;cursor:pointer;font-size:12px;font-weight:700;color:#1A3C5E;transition:all .15s}
+.wtab.act{background:#1A3C5E;color:#fff;border-color:#1A3C5E}
+
+@media print{
+  body{background:#fff}
+  .app{padding:0}
+  .week-tabs,.card:first-of-type,.hint{display:none!important}
+  .alt-grid{grid-template-columns:1fr}
+  .alt-card:not(.chosen){display:none}
+  .shop-block{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Mahlzeit ersetzen</h1>
+  <p class="sub">Tag & Mahlzeit wählen · Alternative auswählen · Einkaufsliste erscheint automatisch</p>
+
+  <div class="week-tabs">
+    <div class="wtab act" id="wt1" onclick="setWeek(1)">Woche 1</div>
+    <div class="wtab"     id="wt2" onclick="setWeek(2)">Woche 2</div>
+  </div>
+
+  <div class="card">
+    <div class="step-section">
+      <div class="step-label"><div class="step-num">1</div> Tag wählen</div>
+      <div class="step-row" id="day-btns"></div>
+    </div>
+    <div class="divider"></div>
+    <div class="step-section">
+      <div class="step-label"><div class="step-num">2</div> Mahlzeit wählen</div>
+      <div class="step-row" id="meal-btns">
+        <div class="sel-btn" id="mb-F" onclick="setMeal('Frühstück')">🍳 Frühstück</div>
+        <div class="sel-btn" id="mb-S" onclick="setMeal('Snack')">🍎 Snack</div>
+        <div class="sel-btn" id="mb-A" onclick="setMeal('Abendessen')">🍽️ Abendessen</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="output"></div>
+</div>
+
+<script>
+// ── WEEK 1 ORIGINAL MEALS ────────────────────────────────────────────────────
+const W1={
+"Montag":{tr:true,
+  "Frühstück":{title:"Rührei mit Haferbrei & Heidelbeeren",kcal:460,prot:40,
+    zutaten:["2 Eier","50 g Haferflocken","60 g Heidelbeeren","20 g Whey-Protein","150 ml Milch","1 TL Butter"],
+    steps:["Haferflocken mit Milch aufkochen, 5 Min. quellen.","Eier in 1 TL Butter cremig stocken.","Whey in Haferbrei einrühren, Heidelbeeren darüber."]},
+  "Snack":{title:"Joghurt-Quark-Bowl mit Mandeln",kcal:330,prot:30,
+    zutaten:["150 g Gr. Joghurt (2%)","100 g Magerquark","15 g Mandeln","½ Banane"],
+    steps:["Joghurt und Quark verrühren.","Banane und Mandeln darüber."]},
+  "Abendessen":{title:"Hähnchenbrust mit Quinoa & Gemüse",kcal:620,prot:58,
+    zutaten:["200 g Hähnchenbrust","70 g Quinoa","1 Paprika","1 Zucchini","1 TL Olivenöl"],
+    steps:["Quinoa 15 Min. köcheln.","Hähnchen je 5–6 Min. braten.","Gemüse anbraten, alles anrichten."]}},
+"Dienstag":{tr:false,
+  "Frühstück":{title:"Overnight Oats mit Banane",kcal:380,prot:32,
+    zutaten:["50 g Haferflocken","150 ml Milch","20 g Whey","10 g Chiasamen","½ Banane"],
+    steps:["Alles vermengen, über Nacht kühlen.","Morgens Banane darüber."]},
+  "Snack":{title:"Hüttenkäse mit Paprika & Knäckebrot",kcal:280,prot:24,
+    zutaten:["150 g Hüttenkäse","1 Paprika","1 Scheibe Vollkornknäckebrot"],
+    steps:["Paprika schneiden, mit Hüttenkäse und Knäckebrot servieren."]},
+  "Abendessen":{title:"Lachsfilet mit Süßkartoffel & Brokkoli",kcal:620,prot:50,
+    zutaten:["160 g Lachsfilet","150 g Süßkartoffel","150 g Brokkoli","½ TL Butter"],
+    steps:["Süßkartoffel 22 Min. backen.","Brokkoli blanchieren.","Lachs je 3 Min. braten."]}},
+"Mittwoch":{tr:false,
+  "Frühstück":{title:"Protein-Pancakes mit Erdbeeren",kcal:390,prot:34,
+    zutaten:["2 Eier","40 g Haferflocken","80 g Magerquark","80 g Erdbeeren"],
+    steps:["Alle Zutaten zu Teig verrühren.","Pancakes je 2 Min. pro Seite backen.","Mit Erdbeeren servieren."]},
+  "Snack":{title:"Quark-Whey-Bowl mit Himbeeren",kcal:280,prot:34,
+    zutaten:["200 g Magerquark","15 g Whey","80 g Himbeeren","10 g Leinsamen"],
+    steps:["Quark und Whey verrühren.","Himbeeren und Leinsamen darüber."]},
+  "Abendessen":{title:"Rinderfilet mit braunem Reis & Spinat",kcal:620,prot:50,
+    zutaten:["140 g Rinderfilet","70 g brauner Reis","100 g Babyspinat","1 TL Olivenöl"],
+    steps:["Reis 35 Min. garen.","Filet je 2 Min. scharf braten, 5 Min. ruhen.","Spinat in Öl ziehen lassen."]}},
+"Donnerstag":{tr:true,
+  "Frühstück":{title:"Joghurt-Granola-Bowl mit Walnüssen",kcal:450,prot:36,
+    zutaten:["170 g Gr. Joghurt","35 g Granola","15 g Walnüsse","20 g Whey"],
+    steps:["Whey in Joghurt rühren.","Granola und Walnüsse darüber."]},
+  "Snack":{title:"Quark mit Erdnussbutter & Apfel",kcal:330,prot:30,
+    zutaten:["200 g Magerquark","1 TL Erdnussbutter","1 Apfel","1 Reiswaffel"],
+    steps:["Erdnussbutter unter Quark rühren.","Apfel in Scheiben, mit Reiswaffel dazu."]},
+  "Abendessen":{title:"Steinbeißer mit Zucchini-Nudeln & Tomatensoße",kcal:630,prot:58,
+    zutaten:["200 g Steinbeißerfilet","1 Zucchini","200 g Kirschtomaten","60 g Kichererbsen","1 TL Öl"],
+    steps:["Zucchini hobeln.","Tomatensoße mit Kichererbsen 7 Min. einkochen.","Fisch je 3–4 Min. braten."]}},
+"Freitag":{tr:false,
+  "Frühstück":{title:"Avocado-Toast mit Eiern & Räucherlachs",kcal:390,prot:34,
+    zutaten:["1 Scheibe Vollkorntoast","½ Avocado","2 Eier","40 g Räucherlachs"],
+    steps:["Eier pochieren.","Avocado auf Toast, Lachs und Eier darauf."]},
+  "Snack":{title:"Hüttenkäse mit Kidneybohnen & Tomaten",kcal:270,prot:26,
+    zutaten:["150 g Hüttenkäse","50 g Kidneybohnen","4 Kirschtomaten","Kräuter"],
+    steps:["Alles vermengen und würzen."]},
+  "Abendessen":{title:"Seeteufelmedaillons mit Erbsenpüree",kcal:620,prot:50,
+    zutaten:["170 g Seeteufelfilet","150 g TK-Erbsen","½ EL Butter","60 g Feldsalat"],
+    steps:["Erbsen pürieren.","Seeteufel je 2–3 Min. braten.","Mit Feldsalat servieren."]}},
+"Samstag":{tr:false,
+  "Frühstück":{title:"Räucherlachs-Omelett auf Vollkornbrot",kcal:390,prot:38,
+    zutaten:["2 Eier","70 g Räucherlachs","30 g Rucola","½ Scheibe Vollkornbrot"],
+    steps:["Omelett braten.","Lachs und Rucola darein, zusammenklappen."]},
+  "Snack":{title:"Grüner Protein-Smoothie",kcal:290,prot:28,
+    zutaten:["60 g Babyspinat","½ Banane","25 g Whey","200 ml Mandelmilch"],
+    steps:["Alle Zutaten mixen, sofort trinken."]},
+  "Abendessen":{title:"Hähnchenbrust mit Kichererbsen & Ofengemüse",kcal:600,prot:54,
+    zutaten:["180 g Hähnchenbrust","70 g Kichererbsen","1 Paprika","½ Aubergine","25 g Schafskäse"],
+    steps:["Gemüse 22 Min. rösten.","Hähnchen je 5–6 Min. braten.","Schafskäse darüber."]}},
+"Sonntag":{tr:false,
+  "Frühstück":{title:"Protein-Porridge mit Apfel & Zimt",kcal:390,prot:34,
+    zutaten:["50 g Haferflocken","150 ml Milch","1 Ei","½ Apfel","15 g Whey"],
+    steps:["Haferflocken mit Milch aufkochen.","Ei und Whey einrühren.","Apfel und Zimt darüber."]},
+  "Snack":{title:"Hüttenkäse mit Walnüssen & Gemüse",kcal:260,prot:24,
+    zutaten:["150 g Hüttenkäse","15 g Walnüsse","6 Kirschtomaten","½ Gurke"],
+    steps:["Alles anrichten und würzen."]},
+  "Abendessen":{title:"Lachsfilet mit Blumenkohlreis & Dill-Soße",kcal:600,prot:50,
+    zutaten:["170 g Lachsfilet","⅓ Blumenkohl","150 g Brokkoli","80 ml Sahne (15%)","Dill frisch"],
+    steps:["Blumenkohlreis 5 Min. anrösten.","Sahne-Dill-Soße einkochen.","Lachs je 3 Min. braten."]}}
+};
+
+// ── WEEK 2 ORIGINAL MEALS ────────────────────────────────────────────────────
+const W2={
+"Montag":{tr:true,pasta:true,
+  "Frühstück":{title:"Nuss-Apfel-Müsli mit Chiasamen",kcal:400,prot:22,
+    zutaten:["50 g Haferflocken","200 ml Mandelmilch","1 Apfel","20 g Walnüsse","10 g Chiasamen"],
+    steps:["Haferflocken mit Mandelmilch übergießen, 5 Min. quellen.","Apfel würfeln, Walnüsse hacken, mit Chiasamen darüber."]},
+  "Snack":{title:"Quark-Whey-Bowl mit Erdbeeren",kcal:340,prot:30,
+    zutaten:["200 g Magerquark","20 g Whey","80 g Erdbeeren","10 g Leinsamen"],
+    steps:["Quark und Whey verrühren.","Erdbeeren und Leinsamen darüber."]},
+  "Abendessen":{title:"🍝 Vollkorn-Pasta mit Hähnchen & Tomatensoße",kcal:670,prot:52,
+    zutaten:["100 g Vollkorn-Pasta","150 g Hähnchenbrust","200 g Kirschtomaten","1 Knoblauch","15 g Parmesan"],
+    steps:["Pasta al dente kochen.","Hähnchen braten.","Tomatensoße einkochen.","Alles vermengen, Parmesan darüber."]}},
+"Dienstag":{tr:false,
+  "Frühstück":{title:"Blaubeer-Haselnuss-Müsli",kcal:380,prot:20,
+    zutaten:["50 g Haferflocken","150 ml Milch","80 g Blaubeeren","20 g Haselnüsse","1 TL Honig"],
+    steps:["Haferflocken mit Milch quellen lassen.","Blaubeeren, Haselnüsse und Honig darüber."]},
+  "Snack":{title:"Hüttenkäse mit Gurke & Knäckebrot",kcal:280,prot:24,
+    zutaten:["150 g Hüttenkäse","½ Gurke","1 Scheibe Vollkornknäckebrot"],
+    steps:["Gurke schneiden, mit Hüttenkäse und Knäckebrot servieren."]},
+  "Abendessen":{title:"Lachsfilet mit Linsen & Karotten",kcal:620,prot:50,
+    zutaten:["160 g Lachsfilet","80 g Beluga-Linsen","2 Karotten","100 g Gr. Joghurt","Dill frisch"],
+    steps:["Linsen 25 Min. garen.","Karotten mit Kurkuma anbraten.","Lachs je 3 Min. braten, Joghurt-Soße dazu."]}},
+"Mittwoch":{tr:false,
+  "Frühstück":{title:"Rührei mit Kirschtomaten & Vollkornbrot",kcal:390,prot:32,
+    zutaten:["3 Eier","6 Kirschtomaten","Schnittlauch","½ Scheibe Vollkornbrot","½ TL Butter"],
+    steps:["Eier cremig stocken.","Tomaten kurz vor Ende unterheben.","Auf Vollkornbrot servieren."]},
+  "Snack":{title:"Quark-Whey-Bowl mit Himbeeren & Walnüssen",kcal:280,prot:34,
+    zutaten:["200 g Magerquark","15 g Whey","80 g Himbeeren","15 g Walnüsse"],
+    steps:["Quark und Whey verrühren.","Himbeeren und Walnüsse darüber."]},
+  "Abendessen":{title:"Rinderfilet mit Süßkartoffel-Püree & Spargel",kcal:610,prot:48,
+    zutaten:["140 g Rinderfilet","200 g Süßkartoffel","150 g grüner Spargel","1 TL Butter"],
+    steps:["Süßkartoffel stampfen.","Spargel blanchieren.","Filet je 2 Min. scharf braten, ruhen lassen."]}},
+"Donnerstag":{tr:true,
+  "Frühstück":{title:"Bananen-Mandel-Müsli mit Whey",kcal:390,prot:22,
+    zutaten:["50 g Haferflocken","150 ml Milch","1 Banane","20 g Mandeln","15 g Whey"],
+    steps:["Haferflocken mit Milch quellen lassen.","Whey einrühren, Banane und Mandeln darüber."]},
+  "Snack":{title:"Joghurt-Quark-Bowl mit Beeren & Kürbiskernen",kcal:340,prot:30,
+    zutaten:["200 g Gr. Joghurt","100 g Magerquark","80 g Heidelbeeren","15 g Kürbiskerne"],
+    steps:["Joghurt und Quark verrühren.","Heidelbeeren und Kürbiskerne darüber."]},
+  "Abendessen":{title:"Steinbeißer mit Kichererbsen-Gemüse-Pfanne",kcal:680,prot:56,
+    zutaten:["200 g Steinbeißerfilet","100 g Kichererbsen","100 g Babyspinat","1 Paprika","1 Zucchini"],
+    steps:["Gemüse und Kichererbsen anbraten.","Spinat unterheben.","Fisch je 3–4 Min. braten."]}},
+"Freitag":{tr:false,
+  "Frühstück":{title:"Himbeer-Cashew-Müsli mit Kokos",kcal:375,prot:20,
+    zutaten:["50 g Haferflocken","200 ml Mandelmilch","80 g Himbeeren","20 g Cashews","10 g Kokosraspeln"],
+    steps:["Haferflocken quellen lassen.","Himbeeren, Cashews und Kokos darüber."]},
+  "Snack":{title:"Hüttenkäse mit Paprika & Kidneybohnen",kcal:275,prot:26,
+    zutaten:["150 g Hüttenkäse","1 Paprika","50 g Kidneybohnen"],
+    steps:["Paprika würfeln, Bohnen abspülen.","Alles vermengen und würzen."]},
+  "Abendessen":{title:"Seeteufel mit Blumenkohlreis & Minz-Erbsen",kcal:630,prot:50,
+    zutaten:["180 g Seeteufelfilet","⅓ Blumenkohl","100 g TK-Erbsen","100 g Gr. Joghurt","Minze frisch"],
+    steps:["Blumenkohlreis anrösten.","Erbsen pürieren.","Seeteufel je 2–3 Min. braten."]}},
+"Samstag":{tr:false,
+  "Frühstück":{title:"Mango-Macadamia-Müsli mit Kokos",kcal:385,prot:22,
+    zutaten:["50 g Haferflocken","150 ml Milch","½ Mango","20 g Macadamia","10 g Kokosraspeln"],
+    steps:["Haferflocken quellen lassen.","Mango, Macadamia und Kokos darüber."]},
+  "Snack":{title:"Quark mit Räucherlachs & Gurke",kcal:280,prot:26,
+    zutaten:["150 g Magerquark","60 g Räucherlachs","½ Gurke","Zitronensaft"],
+    steps:["Quark würzen, Gurke und Lachs anrichten."]},
+  "Abendessen":{title:"Hähnchenbrust mit Sesam-Ingwer & Pak Choi",kcal:615,prot:50,
+    zutaten:["180 g Hähnchenbrust","⅓ Blumenkohl","2 Pak Choi","2 EL Sojasoße","Ingwer","Sesam"],
+    steps:["Blumenkohlreis anrösten.","Hähnchen marinieren und braten.","Pak Choi braten, alles anrichten."]}},
+"Sonntag":{tr:false,
+  "Frühstück":{title:"Gekochte Eier mit Avocado & Vollkornbrot",kcal:400,prot:34,
+    zutaten:["3 Eier","½ Avocado","1 Scheibe Vollkornbrot","2 Tomatenscheiben"],
+    steps:["Eier 7–8 Min. hartkochen.","Avocado auf Toast, Eier darauf."]},
+  "Snack":{title:"Hüttenkäse mit Walnüssen & Apfel",kcal:260,prot:24,
+    zutaten:["150 g Hüttenkäse","15 g Walnüsse","1 Apfel"],
+    steps:["Apfel würfeln, Walnüsse hacken, alles mischen."]},
+  "Abendessen":{title:"Lachsfilet mit Quinoa & Avocado-Salat",kcal:620,prot:50,
+    zutaten:["170 g Lachsfilet","60 g Quinoa","½ Avocado","50 g Blattsalat","Dill frisch"],
+    steps:["Quinoa 15 Min. garen.","Salat anrichten.","Lachs je 3–4 Min. braten."]}}
+};
+
+// ── INTERNATIONAL 4th ABENDESSEN ALTERNATIVE (per day) ──────────────────────
+const INTL_BY_DAY={
+"Montag":  {id:"AI",flag:"🇮🇳",land:"Indien",title:"Hähnchen-Tikka-Masala mit Blumenkohlreis",kcal:600,prot:58,
+    zutaten:["200 g Hähnchenbrust","150 g Magerjoghurt","⅓ Blumenkohl","200 g Kirschtomaten","1 TL Garam Masala","½ TL Kurkuma","½ TL Kreuzkümmel","1 Knoblauchzehe","1 cm Ingwer","½ TL Chiliflocken","Salz"],
+    steps:["Hähnchen würfeln, mit Joghurt, Garam Masala, Kurkuma und Salz 20 Min. marinieren.","Blumenkohl zu Reiskörnern zerkleinern, 5 Min. trocken anrösten.","Marinade-Hähnchen bei hoher Hitze 6–7 Min. braten.","Tomaten, Knoblauch und Ingwer zugeben, 8 Min. einkochen.","Auf Blumenkohlreis anrichten."],
+    shop:{catname:"Fleisch & Fisch",items:[{n:"Hähnchenbrust",m:"200 g"}],
+          extra:[{cat:"Obst & Gemüse",n:"Kirschtomaten",m:"200 g"},{cat:"Obst & Gemüse",n:"Blumenkohl",m:"⅓ Stk."},{cat:"Milch & Eier",n:"Magerjoghurt",m:"150 g"},{cat:"Sonstiges",n:"Garam Masala",m:"1 Glas"}]}},
+"Dienstag":{id:"AI",flag:"🇯🇵",land:"Japan",title:"Teriyaki-Lachs mit Pak Choi & braunem Reis",kcal:620,prot:52,
+    zutaten:["170 g Lachsfilet","70 g brauner Reis (roh)","2 Pak Choi","2 EL Sojasoße (low-sodium)","1 TL Honig","1 TL Reisessig","1 TL Sesamöl","1 TL Sesamsamen","Ingwer frisch"],
+    steps:["Braunen Reis 35 Min. garen.","Sojasoße, Honig, Reisessig und geriebenen Ingwer zu Teriyaki verrühren.","Lachs 10 Min. marinieren, dann je 3–4 Min. braten.","Pak Choi in Sesamöl je 3 Min. anbraten.","Auf Reis anrichten, mit Sesam bestreuen."],
+    shop:{catname:"Fleisch & Fisch",items:[{n:"Lachsfilet",m:"170 g"}],
+          extra:[{cat:"Obst & Gemüse",n:"Pak Choi",m:"2 Stk."},{cat:"Sonstiges",n:"Reisessig",m:"1 Flasche"}]}},
+"Mittwoch":{id:"AI",flag:"🇲🇽",land:"Mexiko",title:"Rinderfilet-Tacos mit Avocado & Koriander",kcal:590,prot:52,
+    zutaten:["150 g Rinderfilet","2 Vollkorn-Tortillas (klein)","½ Avocado","4 Kirschtomaten","½ rote Zwiebel","½ Limette","Koriander frisch","½ TL Kreuzkümmel","½ TL geräuchertes Paprikapulver","Salz, Pfeffer"],
+    steps:["Rinderfilet mit Kreuzkümmel, Paprikapulver, Salz & Pfeffer würzen.","Je 2 Min. scharf anbraten, 5 Min. ruhen lassen, aufschneiden.","Tomaten vierteln, Zwiebel hacken, Avocado würfeln.","Mit Limettensaft und Koriander vermengen.","Tortillas erwärmen, füllen und servieren."],
+    shop:{catname:"Fleisch & Fisch",items:[{n:"Rinderfilet",m:"150 g"}],
+          extra:[{cat:"Obst & Gemüse",n:"Avocado",m:"½ Stk."},{cat:"Obst & Gemüse",n:"Kirschtomaten",m:"4 Stk."},{cat:"Obst & Gemüse",n:"Limette",m:"1 Stk."},{cat:"Obst & Gemüse",n:"Koriander frisch",m:"1 Bund"},{cat:"Sonstiges",n:"Vollkorn-Tortillas",m:"2 Stk."}]}},
+"Donnerstag":{id:"AI",flag:"🇨🇳",land:"China",title:"Hähnchen Kung Pao mit Zucchini-Nudeln",kcal:580,prot:56,
+    zutaten:["200 g Hähnchenbrust","2 Zucchini groß","2 EL Sojasoße (low-sodium)","1 TL Sesamöl","1 TL Reisessig","½ TL Chiliflocken","1 Knoblauchzehe","1 cm Ingwer","1 TL Sesamsamen","10 g Erdnüsse (ungesalzen)"],
+    steps:["Zucchini zu Nudeln hobeln.","Hähnchen würfeln, mit ½ EL Sojasoße 10 Min. marinieren.","Sojasoße, Sesamöl, Reisessig, Knoblauch, Ingwer und Chili verrühren.","Hähnchen bei hoher Hitze 5–6 Min. anbraten, Soße zugeben, 2 Min. karamellisieren.","Zucchini-Nudeln 1 Min. erwärmen, mit Sesam und Erdnüssen bestreuen."],
+    shop:{catname:"Fleisch & Fisch",items:[{n:"Hähnchenbrust",m:"200 g"}],
+          extra:[{cat:"Obst & Gemüse",n:"Zucchini (groß)",m:"2 Stk."},{cat:"Sonstiges",n:"Erdnüsse (ungesalzen)",m:"10 g"}]}},
+"Freitag":  {id:"AI",flag:"🇬🇷",land:"Griechenland",title:"Seeteufel-Souvlaki mit Tsatsiki & Salat",kcal:580,prot:54,
+    zutaten:["180 g Seeteufelfilet","150 g Magerjoghurt","½ Gurke","1 Knoblauchzehe","80 g Feldsalat","4 Kirschtomaten","½ rote Zwiebel","½ TL Oregano getrocknet","Zitronensaft","1 TL Olivenöl","Salz, Pfeffer"],
+    steps:["Seeteufel würfeln, mit Oregano, Zitronensaft, Salz & Pfeffer marinieren.","Gurke fein raffeln, gut ausdrücken, mit Joghurt, Knoblauch und Olivenöl zu Tsatsiki verrühren.","Fischspieße je 2–3 Min. pro Seite braten.","Salat aus Feldsalat, Tomaten und roter Zwiebel anrichten.","Souvlaki auf Salat, Tsatsiki daneben."],
+    shop:{catname:"Fleisch & Fisch",items:[{n:"Seeteufelfilet",m:"180 g"}],
+          extra:[{cat:"Obst & Gemüse",n:"Gurke",m:"1 Stk."},{cat:"Obst & Gemüse",n:"Kirschtomaten",m:"4 Stk."},{cat:"Obst & Gemüse",n:"Rote Zwiebel",m:"½ Stk."},{cat:"Milch & Eier",n:"Magerjoghurt",m:"150 g"}]}},
+"Samstag":  {id:"AI",flag:"🇮🇹",land:"Italien",title:"Hähnchen-Piccata mit Zucchini & Kapern",kcal:570,prot:56,
+    zutaten:["180 g Hähnchenbrust","1 Zucchini","2 EL Kapern (Glas)","½ Zitrone (Saft & Schale)","100 ml Hühnerbrühe","1 TL Olivenöl","Petersilie frisch","Salz, Pfeffer","1 TL Speisestärke"],
+    steps:["Hähnchenbrust dünn klopfen, salzen und pfeffern.","In 1 TL Öl je 3–4 Min. pro Seite braten, herausnehmen.","Zucchini in Scheiben goldbraun braten.","Brühe, Kapern, Zitronensaft und -schale in Pfanne geben.","Stärke einrühren, kurz aufkochen.","Hähnchen zurück in Soße, mit Zucchini und Petersilie servieren."],
+    shop:{catname:"Fleisch & Fisch",items:[{n:"Hähnchenbrust",m:"180 g"}],
+          extra:[{cat:"Obst & Gemüse",n:"Zucchini",m:"1 Stk."},{cat:"Sonstiges",n:"Kapern (Glas)",m:"1 kleines Glas"},{cat:"Sonstiges",n:"Hühnerbrühe (Instant)",m:"1 Würfel"}]}},
+"Sonntag":  {id:"AI",flag:"🇰🇷",land:"Korea",title:"Lachs Bulgogi mit Blumenkohlreis & Gurkensalat",kcal:610,prot:52,
+    zutaten:["170 g Lachsfilet","⅓ Blumenkohl","2 EL Sojasoße (low-sodium)","1 TL Sesamöl","1 TL Honig","1 Knoblauchzehe","1 cm Ingwer","1 TL Gochujang (Chilipaste, mild)","½ Gurke","1 TL Reisessig","Sesamsamen"],
+    steps:["Blumenkohl zerkleinern, 5 Min. trocken anrösten.","Sojasoße, Sesamöl, Honig, Knoblauch, Ingwer und Gochujang zu Bulgogi-Marinade verrühren.","Lachs 15 Min. marinieren, je 3–4 Min. braten.","Gurke in dünne Scheiben, mit Reisessig und Sesam anmachen.","Auf Blumenkohlreis anrichten, Gurkensalat daneben."],
+    shop:{catname:"Fleisch & Fisch",items:[{n:"Lachsfilet",m:"170 g"}],
+          extra:[{cat:"Obst & Gemüse",n:"Blumenkohl",m:"⅓ Stk."},{cat:"Obst & Gemüse",n:"Gurke",m:"½ Stk."},{cat:"Sonstiges",n:"Gochujang (Chilipaste, mild)",m:"1 kleines Glas"},{cat:"Sonstiges",n:"Reisessig",m:"1 Flasche"}]}},
+};
+
+// ── ALTERNATIVES: WEEK 1 ─────────────────────────────────────────────────────
+const ALT1={
+"Frühstück":[
+  {id:"F1",title:"Skyr mit Mango & Pistazien",kcal:370,prot:32,
+    zutaten:["200 g Skyr (Natur)","½ Mango","20 g Pistazien (ungesalzen)","1 TL Honig","1 Prise Kardamom"],
+    steps:["Mango würfeln, Pistazien grob hacken.","Skyr in Schüssel geben, Mango und Pistazien darüber.","Mit Honig und Kardamom abschmecken."],
+    shop:{catname:"Milch & Eier",items:[{n:"Skyr (Natur)",m:"200 g"}],
+          extra:[{cat:"Obst & Gemüse",n:"Mango",m:"½ Stk."},{cat:"Sonstiges",n:"Pistazien (ungesalzen)",m:"20 g"}]}},
+],
+"Snack":[
+  {id:"S1",title:"Thunfisch-Gurken-Schiffchen",kcal:250,prot:32,
+    zutaten:["1 Dose Thunfisch (im eigenen Saft, 120 g)","1 Gurke","1 EL Magerquark","Zitronensaft","Schnittlauch","Salz, Pfeffer"],
+    steps:["Gurke halbieren, Kerne herausschaben.","Thunfisch abtropfen, mit Quark, Zitronensaft und Schnittlauch vermengen.","In Gurkenhälften füllen, mit Pfeffer würzen."],
+    shop:{catname:"Sonstiges",items:[{n:"Thunfisch (Dose, im Saft)",m:"1 Dose (120 g)"}],
+          extra:[{cat:"Obst & Gemüse",n:"Gurke",m:"1 Stk."}]}},
+],
+"Abendessen":[
+  {id:"A1",title:"Lachsfilet mit Ratatouille",kcal:610,prot:50,
+    zutaten:["170 g Lachsfilet","1 Zucchini","1 Aubergine","1 Paprika","200 g Kirschtomaten","1 TL Olivenöl","Thymian, Rosmarin, Salz, Pfeffer"],
+    steps:["Backofen 200 °C. Gemüse grob würfeln, mit 1 TL Öl und Kräutern 25 Min. rösten.","Lachs salzen, pfeffern, je 3–4 Min. braten.","Lachs auf Ratatouille anrichten."],
+    shop:{catname:"Fleisch & Fisch",items:[{n:"Lachsfilet",m:"170 g"}],
+          extra:[{cat:"Obst & Gemüse",n:"Zucchini",m:"1 Stk."},{cat:"Obst & Gemüse",n:"Aubergine",m:"1 Stk."},{cat:"Obst & Gemüse",n:"Paprika",m:"1 Stk."},{cat:"Obst & Gemüse",n:"Kirschtomaten",m:"200 g"}]}},
+  {id:"A2",title:"Hähnchen-Curry mit Blumenkohlreis",kcal:590,prot:56,
+    zutaten:["200 g Hähnchenbrust","⅓ Blumenkohl","200 ml Kokosmilch light","100 g Babyspinat","1 TL Currypulver","½ TL Kurkuma","Salz, Pfeffer","½ Zitrone"],
+    steps:["Blumenkohl zu Reiskörnern zerkleinern, 5 Min. anrösten.","Hähnchen mit Curry würzen, 5 Min. braten.","Kokosmilch zugeben, 8 Min. einkochen.","Spinat unterheben, abschmecken.","Auf Blumenkohlreis servieren."],
+    shop:{catname:"Fleisch & Fisch",items:[{n:"Hähnchenbrust",m:"200 g"}],
+          extra:[{cat:"Obst & Gemüse",n:"Blumenkohl",m:"⅓ Stk."},{cat:"Obst & Gemüse",n:"Babyspinat",m:"100 g"},{cat:"Sonstiges",n:"Kokosmilch light (Dose)",m:"200 ml"}]}},
+  {id:"A3",title:"Rinderfilet mit Brokkoli & Sesam-Soße",kcal:570,prot:54,
+    zutaten:["150 g Rinderfilet","200 g Brokkoli","1 EL Sojasoße (low-sodium)","1 TL Sesamöl","1 TL Sesamsamen","½ Zitrone","Knoblauch, Ingwer, Salz, Pfeffer"],
+    steps:["Brokkoli 4 Min. blanchieren.","Sojasoße, Sesamöl, Knoblauch und Ingwer zu Soße verrühren.","Rinderfilet je 2 Min. scharf anbraten, 5 Min. ruhen.","Filet aufschneiden, mit Brokkoli und Soße anrichten, Sesam darüber."],
+    shop:{catname:"Fleisch & Fisch",items:[{n:"Rinderfilet",m:"150 g"}],
+          extra:[{cat:"Obst & Gemüse",n:"Brokkoli",m:"200 g"}]}},
+],
+};
+
+// ── ALTERNATIVES: WEEK 2 ─────────────────────────────────────────────────────
+const ALT2={
+"Frühstück":[
+  {id:"F1",title:"Ricotta-Beeren-Bowl mit Walnüssen",kcal:390,prot:26,
+    zutaten:["200 g Ricotta (light)","80 g gemischte Beeren","20 g Walnüsse","1 TL Agavendicksaft","1 TL Vanilleextrakt"],
+    steps:["Ricotta mit Vanilleextrakt und Agavendicksaft glatt rühren.","Beeren darüber geben.","Walnüsse grob hacken und darüber streuen."],
+    shop:{catname:"Milch & Eier",items:[{n:"Ricotta (light)",m:"200 g"},{n:"Beeren (gemischt)",m:"80 g"}],
+          extra:[{cat:"Sonstiges",n:"Walnüsse",m:"20 g"}]}},
+],
+"Snack":[
+  {id:"S1",title:"Avocado-Ei-Bowl mit Spinat",kcal:310,prot:22,
+    zutaten:["1 Ei (hartgekocht)","½ Avocado","4 Kirschtomaten","30 g Babyspinat","Zitronensaft","Salz, Pfeffer, Chiliflocken"],
+    steps:["Ei 7 Min. hartkochen, abschrecken und halbieren.","Avocado würfeln, Tomaten halbieren.","Spinat als Basis, Avocado, Tomaten und Ei anrichten.","Mit Zitronensaft, Salz, Pfeffer und Chiliflocken würzen."],
+    shop:{catname:"Milch & Eier",items:[{n:"Ei",m:"1 Stk."}],
+          extra:[{cat:"Obst & Gemüse",n:"Avocado",m:"½ Stk."},{cat:"Obst & Gemüse",n:"Kirschtomaten",m:"4 Stk."},{cat:"Obst & Gemüse",n:"Babyspinat",m:"30 g"}]}},
+],
+"Abendessen":[
+  {id:"A1",title:"Lachsfilet mit Ratatouille",kcal:610,prot:50,
+    zutaten:["170 g Lachsfilet","1 Zucchini","1 Aubergine","1 Paprika","200 g Kirschtomaten","1 TL Olivenöl","Thymian, Rosmarin, Salz, Pfeffer"],
+    steps:["Backofen 200 °C. Gemüse grob würfeln, mit 1 TL Öl und Kräutern 25 Min. rösten.","Lachs salzen, pfeffern, je 3–4 Min. braten.","Lachs auf Ratatouille anrichten."],
+    shop:{catname:"Fleisch & Fisch",items:[{n:"Lachsfilet",m:"170 g"}],
+          extra:[{cat:"Obst & Gemüse",n:"Zucchini",m:"1 Stk."},{cat:"Obst & Gemüse",n:"Aubergine",m:"1 Stk."},{cat:"Obst & Gemüse",n:"Paprika",m:"1 Stk."},{cat:"Obst & Gemüse",n:"Kirschtomaten",m:"200 g"}]}},
+  {id:"A2",title:"Hähnchen-Curry mit Blumenkohlreis",kcal:590,prot:56,
+    zutaten:["200 g Hähnchenbrust","⅓ Blumenkohl","200 ml Kokosmilch light","100 g Babyspinat","1 TL Currypulver","½ TL Kurkuma","Salz, Pfeffer","½ Zitrone"],
+    steps:["Blumenkohl zerkleinern, 5 Min. anrösten.","Hähnchen mit Curry würzen, 5 Min. braten.","Kokosmilch zugeben, 8 Min. einkochen.","Spinat unterheben, abschmecken.","Auf Blumenkohlreis servieren."],
+    shop:{catname:"Fleisch & Fisch",items:[{n:"Hähnchenbrust",m:"200 g"}],
+          extra:[{cat:"Obst & Gemüse",n:"Blumenkohl",m:"⅓ Stk."},{cat:"Obst & Gemüse",n:"Babyspinat",m:"100 g"},{cat:"Sonstiges",n:"Kokosmilch light (Dose)",m:"200 ml"}]}},
+  {id:"A3",title:"Rinderfilet mit Brokkoli & Sesam-Soße",kcal:570,prot:54,
+    zutaten:["150 g Rinderfilet","200 g Brokkoli","1 EL Sojasoße (low-sodium)","1 TL Sesamöl","1 TL Sesamsamen","½ Zitrone","Knoblauch, Ingwer, Salz, Pfeffer"],
+    steps:["Brokkoli 4 Min. blanchieren.","Sojasoße, Sesamöl, Knoblauch und Ingwer zu Soße verrühren.","Rinderfilet je 2 Min. scharf anbraten, 5 Min. ruhen.","Filet aufschneiden, mit Brokkoli und Soße anrichten, Sesam darüber."],
+    shop:{catname:"Fleisch & Fisch",items:[{n:"Rinderfilet",m:"150 g"}],
+          extra:[{cat:"Obst & Gemüse",n:"Brokkoli",m:"200 g"}]}},
+],
+};
+// ── UI STATE ─────────────────────────────────────────────────────────────────
+let week=1, selDay=null, selMeal=null, selAlt=null;
+const DAYS_ORDER=["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"];
+const DC={"Montag":"#E65100","Dienstag":"#1565C0","Mittwoch":"#00695C","Donnerstag":"#E65100","Freitag":"#6A1B9A","Samstag":"#2E7D32","Sonntag":"#F57F17"};
+const CC={"Fleisch & Fisch":{bg:"#B71C1C",lt:"#fff8f8"},"Obst & Gemüse":{bg:"#1B5E20",lt:"#f5faf5"},"Milch & Eier":{bg:"#1565C0",lt:"#f5f8ff"},"Sonstiges":{bg:"#37474F",lt:"#f5f6f7"}};
+const CI={"Fleisch & Fisch":"🥩","Obst & Gemüse":"🥦","Milch & Eier":"🧀","Sonstiges":"🛍️"};
+
+function setWeek(w){
+  week=w; selDay=null; selMeal=null; selAlt=null;
+  document.getElementById("wt1").className="wtab"+(w===1?" act":"");
+  document.getElementById("wt2").className="wtab"+(w===2?" act":"");
+  buildDayBtns(); render();
+}
+
+function buildDayBtns(){
+  const db=document.getElementById("day-btns"); db.innerHTML="";
+  const data=week===1?W1:W2;
+  DAYS_ORDER.forEach(d=>{
+    const info=data[d];
+    const b=document.createElement("div");
+    let cls="sel-btn";
+    if(info.pasta) cls+=" pasta";
+    else if(info.tr) cls+=" tr";
+    if(selDay===d) cls+=" act";
+    b.className=cls; b.textContent=d.substring(0,2);
+    b.title=d+(info.tr?" (Training)":"")+(info.pasta?" + Pasta":"");
+    b.onclick=()=>{selDay=d; selMeal=null; selAlt=null; updDayBtns(); render();};
+    db.appendChild(b);
+  });
+}
+
+function updDayBtns(){
+  const data=week===1?W1:W2;
+  DAYS_ORDER.forEach(d=>{
+    const info=data[d];
+    let cls="sel-btn";
+    if(info.pasta) cls+=" pasta";
+    else if(info.tr) cls+=" tr";
+    if(selDay===d) cls+=" act";
+    const btns=document.getElementById("day-btns").children;
+    const idx=DAYS_ORDER.indexOf(d);
+    if(btns[idx]) btns[idx].className=cls;
+  });
+}
+
+function setMeal(m){
+  selMeal=m; selAlt=null;
+  ["Frühstück","Snack","Abendessen"].forEach(x=>{
+    const k={"Frühstück":"F","Snack":"S","Abendessen":"A"}[x];
+    document.getElementById("mb-"+k).className="sel-btn"+(m===x?" act":"");
+  });
+  render();
+}
+
+function chooseAlt(id){
+  selAlt=selAlt===id?null:id;
+  render();
+}
+
+function render(){
+  const out=document.getElementById("output");
+  if(!selDay){out.innerHTML='<div class="empty">Bitte zuerst einen Tag auswählen.</div>';return;}
+  if(!selMeal){out.innerHTML='<div class="empty">Bitte eine Mahlzeit auswählen.</div>';return;}
+
+  const data=week===1?W1:W2;
+  const orig=data[selDay][selMeal];
+  const ALT=week===1?ALT1:ALT2;
+  // For Abendessen: inject the international alternative for the selected day
+  let alts=[...ALT[selMeal]];
+  if(selMeal==="Abendessen"&&selDay&&INTL_BY_DAY[selDay]){
+    const intl={...INTL_BY_DAY[selDay]};
+    intl.title=intl.flag+" "+intl.land+": "+intl.title;
+    alts.push(intl);
+  }
+  const col=DC[selDay];
+
+  let h=`<div class="current-meal">
+    <div class="cm-label">Aktuelle Mahlzeit – ${selDay} · ${selMeal}</div>
+    <div class="cm-title">${orig.title}</div>
+    <div class="cm-meta">${orig.kcal} kcal · ${orig.prot} g Protein</div>
+  </div>`;
+
+  h+=`<div style="font-size:12px;font-weight:700;color:#1A3C5E;margin-bottom:10px;display:flex;align-items:center;gap:8px">
+    <div style="background:#1A3C5E;color:#fff;width:22px;height:22px;border-radius:50%;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center">3</div>
+    Alternative wählen <span style="font-size:11px;font-weight:400;color:#aaa">(Tippen zum Auswählen)</span>
+  </div>`;
+
+  h+=`<div class="alt-grid">`;
+  alts.forEach(alt=>{
+    const chosen=selAlt===alt.id;
+    const diff=alt.kcal-orig.kcal;
+    const diffStr=diff===0?"gleich":(diff>0?"+"+diff:" "+diff)+" kcal";
+    h+=`<div class="alt-card${chosen?" chosen":""}" onclick="chooseAlt('${alt.id}')">
+      <div class="alt-hdr" style="background:${col}">${alt.title}${chosen?'<span class="chosen-badge">✓ Gewählt</span>':''}</div>
+      <div class="alt-body">
+        <div class="alt-meta">${alt.kcal} kcal · ${alt.prot} g Protein · <strong>${diffStr}</strong></div>
+        <div class="alt-zut">
+          <div class="alt-zut-title">Zutaten</div>
+          ${alt.zutaten.map(z=>`<div class="zi"><span class="dot">•</span><span>${z}</span></div>`).join("")}
+        </div>
+        <div class="alt-steps-title">Zubereitung</div>
+        <div>${alt.steps.map((s,i)=>`<div class="step-row2"><div class="sn">${i+1}</div><div class="st">${s}</div></div>`).join("")}</div>
+        <div class="macros">
+          <div class="mac"><div class="mv">${alt.kcal}</div><div class="ml">kcal</div></div>
+          <div class="mac"><div class="mv">${alt.prot} g</div><div class="ml">Protein</div></div>
+        </div>
+      </div>
+    </div>`;
+  });
+  h+=`</div>`;
+
+  // Shopping list
+  if(selAlt){
+    const alt=alts.find(a=>a.id===selAlt);
+    const shop=alt.shop;
+    h+=`<div style="font-size:12px;font-weight:700;color:#1A3C5E;margin:16px 0 10px;display:flex;align-items:center;gap:8px">
+      <div style="background:#1A3C5E;color:#fff;width:22px;height:22px;border-radius:50%;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center">4</div>
+      Einkaufsliste für Ersatzmahlzeit
+    </div>`;
+
+    // Identify what's likely already at home (standard pantry)
+    const pantry=["Salz","Pfeffer","Zimt","Olivenöl","Butter","Honig","Chiliflocken","Rosmarin","Thymian","Kurkuma","Curry","Oregano","Schnittlauch"];
+
+    // Collect all items grouped by category
+    const shopByCat={};
+    const addItem=(cat,n,m)=>{
+      if(!shopByCat[cat]) shopByCat[cat]=[];
+      shopByCat[cat].push({n,m});
+    };
+    // Main category items
+    shop.items.forEach(i=>addItem(shop.catname,i.n,i.m));
+    // Extra items
+    (shop.extra||[]).forEach(i=>addItem(i.cat,i.n,i.m));
+
+    const catOrder=["Fleisch & Fisch","Obst & Gemüse","Milch & Eier","Sonstiges"];
+    let hasItems=false;
+
+    h+=`<div class="shop-block">
+      <div class="shop-title" style="background:${col}">🛒  ${alt.title} – frische Zutaten</div>`;
+
+    catOrder.forEach(cat=>{
+      const items=shopByCat[cat]||[];
+      if(!items.length) return;
+      hasItems=true;
+      const cc=CC[cat]||{bg:"#37474F",lt:"#f5f6f7"};
+      h+=`<div class="catblock">
+        <div class="cathdr" style="background:${cc.bg}">${CI[cat]||"🛒"}  ${cat}</div>
+        <table class="ctbl"><tbody>`;
+      items.forEach(item=>{
+        h+=`<tr style="background:${cc.lt}">
+          <td class="chkcol"><input type="checkbox"></td>
+          <td class="pname">${item.n}</td>
+          <td class="qty">${item.m}</td>
+        </tr>`;
+      });
+      h+=`</tbody></table></div>`;
+    });
+
+    if(!hasItems){
+      h+=`<div class="no-extra">Alle Zutaten sind bereits als Vorrat vorhanden.</div>`;
+    }
+    h+=`</div>
+    <p class="hint">Gewürze, Öle und Trockenvorräte sind nicht aufgeführt – diese sind üblicherweise vorhanden.</p>
+    <button class="sel-btn" style="margin-top:12px;width:100%;padding:11px;background:#1A3C5E;color:#fff;border-color:#1A3C5E;border-radius:8px;font-size:13px" onclick="window.print()">Drucken / PDF</button>`;
+  } else {
+    h+=`<p class="hint">Alternative antippen um die Einkaufsliste anzuzeigen.</p>`;
+  }
+
+  out.innerHTML=h;
+}
+
+// Init
+buildDayBtns();
+render();
+</script>
+</body>
+</html>
